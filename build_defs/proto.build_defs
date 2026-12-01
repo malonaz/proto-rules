@@ -95,7 +95,8 @@ def proto_library(name:str, srcs:list, deps:list=[], visibility:list=None, label
         srcs = srcs,
         visibility = visibility,
         exported_deps = deps,
-        labels = labels,
+        # Dependents' protoc rules reach this rule, not the language ones, so it carries the flags they inherit.
+        labels = labels + ['protoc:' + flag for flag in protoc_flags],
         requires = ['proto'],
         output_is_complete = False,
         test_only = test_only,
